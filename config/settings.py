@@ -177,3 +177,11 @@ CENSUS_GEOCODER_URL = config(
 )
 CENSUS_BENCHMARK = config("CENSUS_BENCHMARK", default="Public_AR_Current")
 CENSUS_GEOCODER_TIMEOUT = config("CENSUS_GEOCODER_TIMEOUT", default=300, cast=int)
+
+# Pilot-only. The key belongs in the gitignored .env file, not in env.dev.
+GEOAPIFY_API_KEY = config("GEOAPIFY_API_KEY", default="")
+GEOAPIFY_BATCH_URL = config(
+    "GEOAPIFY_BATCH_URL",
+    default="https://api.geoapify.com/v1/batch/geocode/search",
+)
+GEOCODE_PILOT_JSON = BASE_DIR / "data" / "geocode_pilot.json"
