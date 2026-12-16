@@ -1,28 +1,28 @@
-# 
-# Build and start all services
-docker-compose up -d --build
+# Fuel Route API
 
-# Build without detach
-docker-compose up --build
+Django starter for the fuel-route assessment. The route endpoint is not built yet.
 
-# View logs
-docker-compose logs -f
+Layout: `config/` (settings, urls) and `apps/core/` (models, views, serializers, utils).
 
-docker-compose logs django-web
+`env.dev` is loaded automatically. A `.env` file in the project root overrides it.
 
-# Run migrations
-docker-compose exec django-web python manage.py migrate
+## Local
 
-# Create superuser
-docker-compose exec django-web python manage.py createsuperuser
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-# Stop services
-docker-compose down
+With `DATABASE_HOST` empty, Django uses SQLite.
 
-# Stop and remove volumes
-docker-compose down -v
+## Docker
 
+```bash
+docker compose up --build
+docker compose logs -f web
+docker compose exec web python manage.py migrate
+docker compose down
+```
 
-# To create a new app
-python manage.py startapp core apps/core   
-in apps include apps.core
+Docker runs Postgres and points the app at it with `DATABASE_HOST=db`.

@@ -1,18 +1,11 @@
-"""
-ASGI config for config project.
-
-It exposes the ASGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/5.2/howto/deployment/asgi/
-"""
+"""ASGI config."""
 
 import os
-from decouple import config
+
+from config.env import config
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", f"config.{config('DJANGO_ENV', default='dev')}")
 
 from django.core.asgi import get_asgi_application
-
-env = config('DJANGO_ENV', 'dev')
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', f'config.{env}')
 
 application = get_asgi_application()

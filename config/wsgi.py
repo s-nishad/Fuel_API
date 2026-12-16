@@ -1,18 +1,11 @@
-"""
-WSGI config for config project.
-
-It exposes the WSGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/5.2/howto/deployment/wsgi/
-"""
+"""WSGI config."""
 
 import os
-from decouple import config
+
+from config.env import config
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", f"config.{config('DJANGO_ENV', default='dev')}")
 
 from django.core.wsgi import get_wsgi_application
-
-env = config('DJANGO_ENV', 'dev')
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', f'config.{env}')
 
 application = get_wsgi_application()

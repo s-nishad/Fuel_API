@@ -1,25 +1,22 @@
 services:
-  # PostgreSQL Database
   db:
     image: postgres:17
-    container_name: django_db
+    container_name: fuel_db
     environment:
-      POSTGRES_USER: ${DATABASE_USERNAME}
-      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
-      POSTGRES_DB: ${DATABASE_NAME}
+      POSTGRES_USER: ${DATABASE_USERNAME:-fuel}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-fuel}
+      POSTGRES_DB: ${DATABASE_NAME:-fuel}
     ports:
       - "${DB_PORT:-5432}:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME} -d ${DATABASE_NAME}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME:-fuel} -d ${DATABASE_NAME:-fuel}"]
       interval: 10s
       timeout: 5s
       retries: 5
     restart: always
 
-
-  # Django Web Application
   web:
     build:
       context: .
@@ -28,9 +25,17 @@ services:
         USER_UID: 1000
         USER_GID: 1000
         APP_PORT: ${APP_PORT:-8000}
-    container_name: django_web
+    container_name: fuel_web
     env_file:
-      - .env
+      - env.dev
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME:-fuel}
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-fuel}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-fuel}
+      DJANGO_ENV: dev
+      DEBUG: "True"
     depends_on:
       db:
         condition: service_healthy
@@ -39,11 +44,9 @@ services:
     volumes:
       - .:/app
       - ./static:/app/static
-      - ./sent_emails:/app/sent_emails
       - ./media:/app/media
       - ./logs:/app/logs
     restart: always
-
 
 volumes:
   db_data:
