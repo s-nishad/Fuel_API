@@ -168,3 +168,12 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Fuel price list shipped with the assessment. Read-only source data.
 FUEL_PRICES_CSV = BASE_DIR / "Task_Data" / "fuel-prices-for-be-assessment.csv"
+STATIONS_JSON = BASE_DIR / "data" / "stations.json"
+
+# One-time US Census batch geocoder. Not used on the request path.
+CENSUS_GEOCODER_URL = config(
+    "CENSUS_GEOCODER_URL",
+    default="https://geocoding.geo.census.gov/geocoder/locations/addressbatch",
+)
+CENSUS_BENCHMARK = config("CENSUS_BENCHMARK", default="Public_AR_Current")
+CENSUS_GEOCODER_TIMEOUT = config("CENSUS_GEOCODER_TIMEOUT", default=300, cast=int)
