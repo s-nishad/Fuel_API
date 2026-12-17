@@ -1,0 +1,2214 @@
+{
+  "extract": {
+    "provider": "Geofabrik",
+    "region": "Iowa, United States",
+    "file": "iowa-latest.osm.pbf",
+    "url": "https://download.geofabrik.de/north-america/us/iowa-latest.osm.pbf",
+    "why_not_national_file": "The full Geofabrik US extract is 11.5 GB. Iowa is a 129 MB slice of that same US dataset, processed on disk. No Overpass request was made."
+  },
+  "extract_stats": {
+    "fuel_features": 1643,
+    "city_from_tag": 276,
+    "city_from_boundary": 1361,
+    "city_unresolved": 6,
+    "boundary_polygons": 2582,
+    "admin_relations": 2686,
+    "admin_relations_assembled": 2581,
+    "admin_closed_ways": 1
+  },
+  "census_catalog_sha256": "18ff164147096c8b78e22e53ef6e5f1b1ab795774b7c07ffbc26470c25d5b547",
+  "iowa_unmatched_stations": 204,
+  "pilot_stations": 100,
+  "accepted": 20,
+  "rejected": 80,
+  "acceptance_percentage": 20.0,
+  "by_category": {
+    "chain_exit": {
+      "accepted": 8,
+      "rejected": 23
+    },
+    "chain_highway": {
+      "accepted": 8,
+      "rejected": 12
+    },
+    "independent_exit": {
+      "accepted": 2,
+      "rejected": 27
+    },
+    "independent_highway": {
+      "accepted": 2,
+      "rejected": 18
+    }
+  },
+  "rejection_reasons": {
+    "no_confident_match": 60,
+    "ambiguous": 20
+  },
+  "accepted_methods": {
+    "brand_city": 15,
+    "brand_city_store_number": 3,
+    "independent_exact_name": 2
+  },
+  "accepted_city_sources": {
+    "boundary": 15,
+    "tag": 5
+  },
+  "accepted_boundary_levels": {
+    "8": 15,
+    "tag": 5
+  },
+  "matching_notes": [
+    "A match needs one amenity=fuel feature, the same state, and the same city.",
+    "City tags checked are addr:city, addr:place, and is_in:city. If none is present, the point must fall in exactly one admin_level 8 polygon. If no city polygon contains it, exactly one admin_level 7 polygon is used. Anything else stays unresolved.",
+    "Brands match only through the controlled alias list. When both the catalog name and the OSM name or ref contain a store number, the numbers must be equal.",
+    "Independents match only on the full normalized business name. Shared generic words are not scored.",
+    "Two or more candidates are rejected. A travel center drawn as two ways is left rejected rather than merged.",
+    "Kwik Star is a separate brand from Kwik Trip. Kum & Go is on the brand list, but the sample category still uses the earlier chain list, which does not include Kum & Go."
+  ],
+  "attribution": {
+    "source": "OpenStreetMap contributors, via the Geofabrik Iowa extract",
+    "copyright": "\u00a9 OpenStreetMap contributors",
+    "license": "Open Database License (ODbL) 1.0",
+    "license_url": "https://opendatacommons.org/licenses/odbl/1.0/",
+    "copyright_url": "https://www.openstreetmap.org/copyright",
+    "distribution": "These coordinates are a derived database. Publishing the enriched catalog as one database can make the share-alike duty apply to that derived database. Keep the original fuel-price CSV separate from the OSM coordinates, and keep this attribution with any copy of the coordinates."
+  },
+  "accepted_matches": [
+    {
+      "id": "4431",
+      "name": "CASEYS #2653",
+      "address": "US-63 & US-30, EXIT 202",
+      "city": "Toledo",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "way/1107004964",
+      "osm_name": "Casey's General Store",
+      "osm_brand": "Casey's General Store",
+      "osm_operator": "",
+      "osm_city": "Toledo",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 41.98583418571429,
+      "lon": -92.58056367142856,
+      "sample_category": "chain_exit",
+      "nearby_fuel": [
+        {
+          "osm_id": "way/1107004979",
+          "name": "Jiffy North",
+          "brand": "",
+          "ref": "",
+          "city": "Toledo",
+          "lat": 41.98674294,
+          "lon": -92.57953446
+        },
+        {
+          "osm_id": "way/1167657317",
+          "name": "Kwik Star",
+          "brand": "",
+          "ref": "",
+          "city": "Toledo",
+          "lat": 41.98595806,
+          "lon": -92.58230926
+        }
+      ],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary",
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "5341",
+      "name": "KWIK STAR #1160",
+      "address": "US-75, EXIT 118 & SR-3",
+      "city": "Le Mars",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "node/10796136308",
+      "osm_name": "Kwik Star",
+      "osm_brand": "Kwik Star",
+      "osm_operator": "",
+      "osm_city": "Le Mars",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 42.7885727,
+      "lon": -96.1743137,
+      "sample_category": "chain_exit",
+      "nearby_fuel": [],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary"
+      ]
+    },
+    {
+      "id": "7406",
+      "name": "PILOT TRAVEL CENTER #594",
+      "address": "I-29, EXIT 143",
+      "city": "Sioux City",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city_store_number",
+      "source": "openstreetmap",
+      "method": "brand_city_store_number",
+      "osm_id": "node/5555013358",
+      "osm_name": "Pilot",
+      "osm_brand": "Pilot",
+      "osm_operator": "",
+      "osm_city": "Sioux City",
+      "osm_city_source": "tag",
+      "osm_street": "Singing Hills Boulevard",
+      "osm_ref": "594",
+      "boundary_level": "",
+      "lat": 42.4352323,
+      "lon": -96.3733017,
+      "sample_category": "chain_exit",
+      "nearby_fuel": [
+        {
+          "osm_id": "way/780038652",
+          "name": "",
+          "brand": "",
+          "ref": "",
+          "city": "Sioux City",
+          "lat": 42.43588438571429,
+          "lon": -96.37342758571428
+        }
+      ],
+      "review_flags": [
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "52405",
+      "name": "FLYING J TRAVEL PLAZA #636",
+      "address": "I-80, EXIT 292",
+      "city": "Davenport",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "way/235551493",
+      "osm_name": "Flying J",
+      "osm_brand": "Flying J",
+      "osm_operator": "",
+      "osm_city": "Davenport",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 41.603278700000004,
+      "lon": -90.62519470000001,
+      "sample_category": "chain_exit",
+      "nearby_fuel": [
+        {
+          "osm_id": "way/235551494",
+          "name": "",
+          "brand": "",
+          "ref": "",
+          "city": "Davenport",
+          "lat": 41.60266364444445,
+          "lon": -90.62576334444445
+        }
+      ],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary",
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "52577",
+      "name": "PILOT TRAVEL CENTER #329",
+      "address": "I-29 & I-80, EXIT 1B",
+      "city": "Council Bluffs",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "node/2022526595",
+      "osm_name": "Pilot",
+      "osm_brand": "Pilot",
+      "osm_operator": "",
+      "osm_city": "Council Bluffs",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 41.2356217,
+      "lon": -95.8787809,
+      "sample_category": "chain_exit",
+      "nearby_fuel": [
+        {
+          "osm_id": "node/2022526692",
+          "name": "",
+          "brand": "",
+          "ref": "",
+          "city": "Council Bluffs",
+          "lat": 41.2360857,
+          "lon": -95.8782428
+        },
+        {
+          "osm_id": "node/2022526786",
+          "name": "",
+          "brand": "Sapp Bros.",
+          "ref": "",
+          "city": "Council Bluffs",
+          "lat": 41.2354383,
+          "lon": -95.879747
+        }
+      ],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary",
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "66110",
+      "name": "LOVES TRAVEL STOP #479",
+      "address": "I-29, EXIT143",
+      "city": "Sioux City",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "way/225361262",
+      "osm_name": "Love's",
+      "osm_brand": "Love's",
+      "osm_operator": "",
+      "osm_city": "Sioux City",
+      "osm_city_source": "tag",
+      "osm_street": "Singing Hills Boulevard",
+      "osm_ref": "",
+      "boundary_level": "",
+      "lat": 42.434786281818184,
+      "lon": -96.37936621818181,
+      "sample_category": "chain_exit",
+      "nearby_fuel": [
+        {
+          "osm_id": "way/225361255",
+          "name": "",
+          "brand": "",
+          "ref": "",
+          "city": "Sioux City",
+          "lat": 42.43497477142857,
+          "lon": -96.37999021428571
+        }
+      ],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "1115",
+      "name": "KWIK STAR #704",
+      "address": "SR-57/SR-14",
+      "city": "Parkersburg",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "node/1804967531",
+      "osm_name": "Kwik Star",
+      "osm_brand": "Kwik Star",
+      "osm_operator": "",
+      "osm_city": "Parkersburg",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 42.570838,
+      "lon": -92.7863361,
+      "sample_category": "chain_highway",
+      "nearby_fuel": [],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary"
+      ]
+    },
+    {
+      "id": "4452",
+      "name": "CASEYS #2867",
+      "address": "US-63 & US-20",
+      "city": "Waterloo",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city_store_number",
+      "source": "openstreetmap",
+      "method": "brand_city_store_number",
+      "osm_id": "node/5209368661",
+      "osm_name": "Casey's General Store",
+      "osm_brand": "Casey's General Store",
+      "osm_operator": "",
+      "osm_city": "Waterloo",
+      "osm_city_source": "tag",
+      "osm_street": "Ranchero Road",
+      "osm_ref": "2867",
+      "boundary_level": "",
+      "lat": 42.4547406,
+      "lon": -92.4076061,
+      "sample_category": "chain_highway",
+      "nearby_fuel": [
+        {
+          "osm_id": "node/12635864706",
+          "name": "",
+          "brand": "",
+          "ref": "",
+          "city": "Waterloo",
+          "lat": 42.4547704,
+          "lon": -92.407212
+        }
+      ],
+      "review_flags": [
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "64880",
+      "name": "CASEYS #2487",
+      "address": "US-71/SR-9",
+      "city": "Spirit Lake",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "node/4852307179",
+      "osm_name": "Casey's General Store",
+      "osm_brand": "Casey's General Store",
+      "osm_operator": "",
+      "osm_city": "Spirit Lake",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 43.4230148,
+      "lon": -95.1092406,
+      "sample_category": "chain_highway",
+      "nearby_fuel": [
+        {
+          "osm_id": "node/4852308230",
+          "name": "Dyno's Convenience Store",
+          "brand": "",
+          "ref": "",
+          "city": "Spirit Lake",
+          "lat": 43.4224499,
+          "lon": -95.1076473
+        },
+        {
+          "osm_id": "node/13839205133",
+          "name": "Shell",
+          "brand": "Shell",
+          "ref": "",
+          "city": "Spirit Lake",
+          "lat": 43.4223931,
+          "lon": -95.1102428
+        }
+      ],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary",
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "66809",
+      "name": "CASEYS #3449",
+      "address": "SR-78",
+      "city": "Wapello",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "way/1270739320",
+      "osm_name": "",
+      "osm_brand": "Casey's",
+      "osm_operator": "",
+      "osm_city": "Wapello",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 41.1857371,
+      "lon": -91.19550332,
+      "sample_category": "chain_highway",
+      "nearby_fuel": [],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "osm_name_missing",
+        "city_from_boundary"
+      ]
+    },
+    {
+      "id": "67175",
+      "name": "KWIK STAR #428",
+      "address": "SR-9",
+      "city": "Cresco",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "node/9984493478",
+      "osm_name": "Kwik Star",
+      "osm_brand": "Kwik Star",
+      "osm_operator": "",
+      "osm_city": "Cresco",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 43.3713937,
+      "lon": -92.1118936,
+      "sample_category": "chain_highway",
+      "nearby_fuel": [],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary"
+      ]
+    },
+    {
+      "id": "67182",
+      "name": "KWIK STAR #817",
+      "address": "US-52 & SR-24",
+      "city": "Calmar",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "node/957809643",
+      "osm_name": "Kwik Star",
+      "osm_brand": "Kwik Star",
+      "osm_operator": "",
+      "osm_city": "Calmar",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 43.1842963,
+      "lon": -91.8645828,
+      "sample_category": "chain_highway",
+      "nearby_fuel": [],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary"
+      ]
+    },
+    {
+      "id": "67861",
+      "name": "CASEYS #4308",
+      "address": "US-34",
+      "city": "Chariton",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "way/1177413450",
+      "osm_name": "Casey's General Store",
+      "osm_brand": "Casey's General Store",
+      "osm_operator": "",
+      "osm_city": "Chariton",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 41.01794276,
+      "lon": -93.30862027999999,
+      "sample_category": "chain_highway",
+      "nearby_fuel": [],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary"
+      ]
+    },
+    {
+      "id": "68451",
+      "name": "CASEYS #3439",
+      "address": "US-63",
+      "city": "Lime Springs",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "way/849898781",
+      "osm_name": "Casey's General Store",
+      "osm_brand": "Casey's General Store",
+      "osm_operator": "",
+      "osm_city": "Lime Springs",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 43.4500527,
+      "lon": -92.29700532,
+      "sample_category": "chain_highway",
+      "nearby_fuel": [],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary"
+      ]
+    },
+    {
+      "id": "7007",
+      "name": "KUM & GO #0201",
+      "address": "I-80, EXIT 242",
+      "city": "Coralville",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "way/233319250",
+      "osm_name": "Kum & Go",
+      "osm_brand": "Kum & Go",
+      "osm_operator": "",
+      "osm_city": "Coralville",
+      "osm_city_source": "tag",
+      "osm_street": "1st Avenue",
+      "osm_ref": "",
+      "boundary_level": "",
+      "lat": 41.68133546,
+      "lon": -91.5662365,
+      "sample_category": "independent_exit",
+      "nearby_fuel": [],
+      "review_flags": [
+        "catalog_store_number_not_on_osm"
+      ]
+    },
+    {
+      "id": "64883",
+      "name": "KUM & GO #1046",
+      "address": "I-80, EXIT 46 & CR-M47",
+      "city": "Walnut",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city_store_number",
+      "source": "openstreetmap",
+      "method": "brand_city_store_number",
+      "osm_id": "way/1191325322",
+      "osm_name": "Kum & Go",
+      "osm_brand": "Kum & Go",
+      "osm_operator": "",
+      "osm_city": "Walnut",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "1046",
+      "boundary_level": "8",
+      "lat": 41.49430546,
+      "lon": -95.22174976,
+      "sample_category": "independent_exit",
+      "nearby_fuel": [
+        {
+          "osm_id": "node/13448677803",
+          "name": "",
+          "brand": "",
+          "ref": "",
+          "city": "Walnut",
+          "lat": 41.4938906,
+          "lon": -95.2214791
+        }
+      ],
+      "review_flags": [
+        "city_from_boundary",
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "62316",
+      "name": "BP",
+      "address": "US-20",
+      "city": "Delaware",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "independent_exact_name",
+      "source": "openstreetmap",
+      "method": "independent_exact_name",
+      "osm_id": "way/733465105",
+      "osm_name": "BP",
+      "osm_brand": "BP",
+      "osm_operator": "",
+      "osm_city": "Delaware",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 42.473516440000004,
+      "lon": -91.34482856,
+      "sample_category": "independent_highway",
+      "nearby_fuel": [
+        {
+          "osm_id": "node/10057852381",
+          "name": "BP Truck Stop",
+          "brand": "",
+          "ref": "",
+          "city": "Delaware",
+          "lat": 42.4736537,
+          "lon": -91.344636
+        }
+      ],
+      "review_flags": [
+        "short_business_name",
+        "city_from_boundary",
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "67404",
+      "name": "Meskwaki Travel Plaza",
+      "address": "HIGHWAY 30 E",
+      "city": "Tama",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "independent_exact_name",
+      "source": "openstreetmap",
+      "method": "independent_exact_name",
+      "osm_id": "node/3299666361",
+      "osm_name": "Meskwaki Travel Plaza",
+      "osm_brand": "",
+      "osm_operator": "Meskwaki Nation",
+      "osm_city": "Tama",
+      "osm_city_source": "tag",
+      "osm_street": "Highway 30",
+      "osm_ref": "",
+      "boundary_level": "",
+      "lat": 41.9988441,
+      "lon": -92.6744103,
+      "sample_category": "independent_highway",
+      "nearby_fuel": [],
+      "review_flags": []
+    },
+    {
+      "id": "66867",
+      "name": "KWIK STAR #212",
+      "address": "US-61, EXIT 156",
+      "city": "Maquoketa",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "way/854955201",
+      "osm_name": "Kwik Star",
+      "osm_brand": "Kwik Star",
+      "osm_operator": "",
+      "osm_city": "Maquoketa",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 42.0686713,
+      "lon": -90.67824568,
+      "sample_category": "chain_exit",
+      "nearby_fuel": [
+        {
+          "osm_id": "way/854955194",
+          "name": "Conoco",
+          "brand": "Conoco",
+          "ref": "",
+          "city": "Maquoketa",
+          "lat": 42.069155939999995,
+          "lon": -90.67747368
+        }
+      ],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary",
+        "other_fuel_within_150m"
+      ]
+    },
+    {
+      "id": "67009",
+      "name": "PILOT TRAVEL CENTERS #407",
+      "address": "I-35, EXIT 194",
+      "city": "Clear Lake",
+      "state": "IA",
+      "decision": "accepted",
+      "reason": "brand_city",
+      "source": "openstreetmap",
+      "method": "brand_city",
+      "osm_id": "node/2392294122",
+      "osm_name": "Pilot",
+      "osm_brand": "Pilot",
+      "osm_operator": "",
+      "osm_city": "Clear Lake",
+      "osm_city_source": "boundary",
+      "osm_street": "",
+      "osm_ref": "",
+      "boundary_level": "8",
+      "lat": 43.145176,
+      "lon": -93.3589202,
+      "sample_category": "chain_exit",
+      "nearby_fuel": [
+        {
+          "osm_id": "node/2560811137",
+          "name": "Kum & Go",
+          "brand": "Kum & Go",
+          "ref": "",
+          "city": "Clear Lake",
+          "lat": 43.1449528,
+          "lon": -93.3600141
+        },
+        {
+          "osm_id": "node/12163330173",
+          "name": "",
+          "brand": "",
+          "ref": "",
+          "city": "Clear Lake",
+          "lat": 43.1446588,
+          "lon": -93.3588635
+        }
+      ],
+      "review_flags": [
+        "catalog_store_number_not_on_osm",
+        "city_from_boundary",
+        "other_fuel_within_150m"
+      ]
+    }
+  ],
+  "ambiguous_matches": [
+    {
+      "id": "4427",
+      "name": "CASEYS #2654",
+      "address": "I-80/US-6, EXIT 93 & CR-P28",
+      "city": "Stuart",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/11128341073",
+        "node/11128450009"
+      ],
+      "candidate_names": [
+        "Casey's General Store",
+        "Casey's General Store"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/11128341073",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Stuart",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.4963189,
+          "lon": -94.3189877
+        },
+        {
+          "osm_id": "node/11128450009",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Stuart",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.4962505,
+          "lon": -94.3198985
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "5128",
+      "name": "CASEYS #2769",
+      "address": "I-80, EXIT 220 & SR-149",
+      "city": "Williamsburg",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/4141623955",
+        "node/6601675786",
+        "way/854075574"
+      ],
+      "candidate_names": [
+        "Casey's General Store",
+        "Casey's General Store",
+        "Casey's General Store"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/4141623955",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Williamsburg",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.6603922,
+          "lon": -92.0080061
+        },
+        {
+          "osm_id": "node/6601675786",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Williamsburg",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.6899397,
+          "lon": -92.0091856
+        },
+        {
+          "osm_id": "way/854075574",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Williamsburg",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.660377499999996,
+          "lon": -92.00798692000001
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "6164",
+      "name": "PILOT TRAVEL CENTER #268",
+      "address": "I-80/US-6, EXIT 284",
+      "city": "Walcott",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/221387540",
+        "way/221387541"
+      ],
+      "candidate_names": [
+        "Pilot",
+        "Pilot"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/221387540",
+          "name": "Pilot",
+          "brand": "Pilot",
+          "ref": "",
+          "city": "Walcott",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "North Plainview Road",
+          "lat": 41.61955934,
+          "lon": -90.78468284
+        },
+        {
+          "osm_id": "way/221387541",
+          "name": "Pilot",
+          "brand": "Pilot",
+          "ref": "",
+          "city": "Walcott",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "North Plainview Road",
+          "lat": 41.61960144444444,
+          "lon": -90.78372707777777
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "52470",
+      "name": "QUIKTRIP #562",
+      "address": "I-80, EXIT 136",
+      "city": "Des Moines",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/47006874",
+        "way/122983034",
+        "way/263988291",
+        "way/330800865",
+        "way/689410579",
+        "way/729335165",
+        "way/1028212134",
+        "way/1028212135",
+        "way/1072046567",
+        "way/1365424226"
+      ],
+      "candidate_names": [
+        "QuikTrip",
+        "QuikTrip",
+        "QuikTrip",
+        "QuikTrip",
+        "QuikTrip",
+        "QuikTrip",
+        "QuikTrip",
+        "QuikTrip",
+        "QuikTrip",
+        "QuikTrip"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/47006874",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.6293734,
+          "lon": -93.54533086
+        },
+        {
+          "osm_id": "way/122983034",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "Martin Luther King Junior Parkway",
+          "lat": 41.6155403090909,
+          "lon": -93.64734479999998
+        },
+        {
+          "osm_id": "way/263988291",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.58688828333333,
+          "lon": -93.63645485
+        },
+        {
+          "osm_id": "way/330800865",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.5698391,
+          "lon": -93.7027796
+        },
+        {
+          "osm_id": "way/689410579",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.62812627272728,
+          "lon": -93.5999112090909
+        },
+        {
+          "osm_id": "way/729335165",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "Fleur Drive",
+          "lat": 41.547823199999996,
+          "lon": -93.64457956
+        },
+        {
+          "osm_id": "way/1028212134",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.600543120000005,
+          "lon": -93.62619416
+        },
+        {
+          "osm_id": "way/1028212135",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.60053331666666,
+          "lon": -93.62653913333332
+        },
+        {
+          "osm_id": "way/1072046567",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.59357678,
+          "lon": -93.5947751
+        },
+        {
+          "osm_id": "way/1365424226",
+          "name": "QuikTrip",
+          "brand": "QuikTrip",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "Southeast 14th Street",
+          "lat": 41.54856256153846,
+          "lon": -93.59641425384615
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "63652",
+      "name": "CASEYS #3292",
+      "address": "I-380, EXIT 43 & US-20",
+      "city": "Independence",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/5624680010",
+        "way/638888055",
+        "way/639362062",
+        "way/639362070",
+        "way/1374309717"
+      ],
+      "candidate_names": [
+        "Casey's General Store",
+        "Casey's",
+        "Casey's General Store",
+        "Casey's General Store",
+        "Casey's General Store"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/5624680010",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Independence",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "1st Street West",
+          "lat": 42.4689836,
+          "lon": -91.9036319
+        },
+        {
+          "osm_id": "way/638888055",
+          "name": "Casey's",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Independence",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.47999438,
+          "lon": -91.88919398
+        },
+        {
+          "osm_id": "way/639362062",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Independence",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.45161996,
+          "lon": -91.88956121999999
+        },
+        {
+          "osm_id": "way/639362070",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Independence",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.45143046,
+          "lon": -91.88871488
+        },
+        {
+          "osm_id": "way/1374309717",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Independence",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "1st Street West",
+          "lat": 42.46914914,
+          "lon": -91.90371258
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "63728",
+      "name": "PILOT TRAVEL CENTER #43",
+      "address": "I-80, EXIT 284",
+      "city": "Walcott",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/221387540",
+        "way/221387541"
+      ],
+      "candidate_names": [
+        "Pilot",
+        "Pilot"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/221387540",
+          "name": "Pilot",
+          "brand": "Pilot",
+          "ref": "",
+          "city": "Walcott",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "North Plainview Road",
+          "lat": 41.61955934,
+          "lon": -90.78468284
+        },
+        {
+          "osm_id": "way/221387541",
+          "name": "Pilot",
+          "brand": "Pilot",
+          "ref": "",
+          "city": "Walcott",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "North Plainview Road",
+          "lat": 41.61960144444444,
+          "lon": -90.78372707777777
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "64875",
+      "name": "CASEYS #2598",
+      "address": "SR-163, EXIT 42",
+      "city": "Pella",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/7402759717",
+        "way/106904664"
+      ],
+      "candidate_names": [
+        "Casey's General Store",
+        "Casey's General Store"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/7402759717",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Pella",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.403496,
+          "lon": -92.9171995
+        },
+        {
+          "osm_id": "way/106904664",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Pella",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.40973474,
+          "lon": -92.95098684
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "64877",
+      "name": "CASEYS #3900",
+      "address": "US-218, EXIT 80 & SR-22",
+      "city": "Riverside",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/2826175726",
+        "node/10913217251"
+      ],
+      "candidate_names": [
+        "Casey's General Store",
+        "Casey's General Store"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/2826175726",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Riverside",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "State Highway 22",
+          "lat": 41.4888176,
+          "lon": -91.5472367
+        },
+        {
+          "osm_id": "node/10913217251",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Riverside",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.4796783,
+          "lon": -91.5782254
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "9851",
+      "name": "KWIK STOP #86",
+      "address": "US-151/US-52/US-61",
+      "city": "Dubuque",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/966509825",
+        "node/966510944",
+        "node/4261059617",
+        "way/831369698"
+      ],
+      "candidate_names": [
+        "Kwik Stop",
+        "Kwik Stop",
+        "Kwik Stop",
+        "Kwik Stop"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/966509825",
+          "name": "Kwik Stop",
+          "brand": "BP",
+          "ref": "",
+          "city": "Dubuque",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.4583412,
+          "lon": -90.6728267
+        },
+        {
+          "osm_id": "node/966510944",
+          "name": "Kwik Stop",
+          "brand": "BP",
+          "ref": "",
+          "city": "Dubuque",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.4601914,
+          "lon": -90.6744815
+        },
+        {
+          "osm_id": "node/4261059617",
+          "name": "Kwik Stop",
+          "brand": "",
+          "ref": "",
+          "city": "Dubuque",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "University Avenue",
+          "lat": 42.4998816,
+          "lon": -90.6970112
+        },
+        {
+          "osm_id": "way/831369698",
+          "name": "Kwik Stop",
+          "brand": "",
+          "ref": "",
+          "city": "Dubuque",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "East 16th Street",
+          "lat": 42.511478260000004,
+          "lon": -90.65583742
+        }
+      ],
+      "sample_category": "chain_highway"
+    },
+    {
+      "id": "52684",
+      "name": "KWIK STAR #348",
+      "address": "US-30/US-67",
+      "city": "Clinton",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/37926408",
+        "way/1011924583",
+        "way/1525686635"
+      ],
+      "candidate_names": [
+        "Kwik Star",
+        "Kwik Star",
+        "Kwik Star"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/37926408",
+          "name": "Kwik Star",
+          "brand": "Kwik Star",
+          "ref": "",
+          "city": "Clinton",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.835719440000005,
+          "lon": -90.21828479999999
+        },
+        {
+          "osm_id": "way/1011924583",
+          "name": "Kwik Star",
+          "brand": "Kwik Star",
+          "ref": "",
+          "city": "Clinton",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.873004980000005,
+          "lon": -90.18315129999999
+        },
+        {
+          "osm_id": "way/1525686635",
+          "name": "Kwik Star",
+          "brand": "Kwik Star",
+          "ref": "",
+          "city": "Clinton",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "Lincoln Way",
+          "lat": 41.81466874444445,
+          "lon": -90.24134658888889
+        }
+      ],
+      "sample_category": "chain_highway"
+    },
+    {
+      "id": "67416",
+      "name": "CASEYS #4025",
+      "address": "US-61/SR-92",
+      "city": "Muscatine",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/2220987569",
+        "node/11800620156"
+      ],
+      "candidate_names": [
+        "",
+        "Casey's General Store"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/2220987569",
+          "name": "",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Muscatine",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.4488419,
+          "lon": -91.0848425
+        },
+        {
+          "osm_id": "node/11800620156",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Muscatine",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.3737921,
+          "lon": -91.1265843
+        }
+      ],
+      "sample_category": "chain_highway"
+    },
+    {
+      "id": "69171",
+      "name": "KWIK STAR #215",
+      "address": "US-61",
+      "city": "Davenport",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/344118524",
+        "way/344118531",
+        "way/1383642805",
+        "way/1388908136",
+        "way/1513669541",
+        "way/1543965761"
+      ],
+      "candidate_names": [
+        "Kwik Star",
+        "Kwik Star",
+        "Kwik Star",
+        "Kwik Star",
+        "Kwik Star",
+        "Kwik Star"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/344118524",
+          "name": "Kwik Star",
+          "brand": "Kwik Star",
+          "ref": "",
+          "city": "Davenport",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.58599752307692,
+          "lon": -90.57305024615385
+        },
+        {
+          "osm_id": "way/344118531",
+          "name": "Kwik Star",
+          "brand": "Kwik Star",
+          "ref": "",
+          "city": "Davenport",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.585734827272724,
+          "lon": -90.57338915454545
+        },
+        {
+          "osm_id": "way/1383642805",
+          "name": "Kwik Star",
+          "brand": "Kwik Star",
+          "ref": "",
+          "city": "Davenport",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.5604867,
+          "lon": -90.59930974
+        },
+        {
+          "osm_id": "way/1388908136",
+          "name": "Kwik Star",
+          "brand": "Kwik Star",
+          "ref": "",
+          "city": "Davenport",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.53851928,
+          "lon": -90.61889338
+        },
+        {
+          "osm_id": "way/1513669541",
+          "name": "Kwik Star",
+          "brand": "Kwik Star",
+          "ref": "",
+          "city": "Davenport",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.5752959,
+          "lon": -90.54728468
+        },
+        {
+          "osm_id": "way/1543965761",
+          "name": "Kwik Star",
+          "brand": "Kwik Star",
+          "ref": "",
+          "city": "Davenport",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "118th Avenue",
+          "lat": 41.507673919999995,
+          "lon": -90.67783776
+        }
+      ],
+      "sample_category": "chain_highway"
+    },
+    {
+      "id": "69855",
+      "name": "LOVES TRAVEL STOP #670",
+      "address": "US-18",
+      "city": "Floyd",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/1256837489",
+        "way/1256837490"
+      ],
+      "candidate_names": [
+        "Love's",
+        "Love's"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/1256837489",
+          "name": "Love's",
+          "brand": "Love's",
+          "ref": "",
+          "city": "Floyd",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 43.1224525,
+          "lon": -92.73578134444445
+        },
+        {
+          "osm_id": "way/1256837490",
+          "name": "Love's",
+          "brand": "Love's",
+          "ref": "",
+          "city": "Floyd",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 43.122425185714285,
+          "lon": -92.73459078571429
+        }
+      ],
+      "sample_category": "chain_highway"
+    },
+    {
+      "id": "191",
+      "name": "KUM & GO #0302",
+      "address": "I-35, EXIT 193 & SR 106",
+      "city": "Clear Lake",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/2032767127",
+        "node/2560811137"
+      ],
+      "candidate_names": [
+        "Kum & Go",
+        "Kum & Go"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/2032767127",
+          "name": "Kum & Go",
+          "brand": "Kum & Go",
+          "ref": "",
+          "city": "Clear Lake",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 43.1332503,
+          "lon": -93.3531137
+        },
+        {
+          "osm_id": "node/2560811137",
+          "name": "Kum & Go",
+          "brand": "Kum & Go",
+          "ref": "",
+          "city": "Clear Lake",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 43.1449528,
+          "lon": -93.3600141
+        }
+      ],
+      "sample_category": "independent_exit"
+    },
+    {
+      "id": "1567",
+      "name": "KUM & GO #4110",
+      "address": "I-235, EXIT 11",
+      "city": "Des Moines",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/107563477",
+        "way/123170345",
+        "way/253475788",
+        "way/850236688",
+        "way/966876892",
+        "way/971212299"
+      ],
+      "candidate_names": [
+        "Kum & Go",
+        "Kum & Go",
+        "Kum & Go",
+        "Kum & Go",
+        "Kum & Go",
+        "Kum & Go"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/107563477",
+          "name": "Kum & Go",
+          "brand": "Kum & Go",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.55498933333333,
+          "lon": -93.59755108333333
+        },
+        {
+          "osm_id": "way/123170345",
+          "name": "Kum & Go",
+          "brand": "Kum & Go",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.614569833333334,
+          "lon": -93.65806838888889
+        },
+        {
+          "osm_id": "way/253475788",
+          "name": "Kum & Go",
+          "brand": "Kum & Go",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.53328288,
+          "lon": -93.59734936
+        },
+        {
+          "osm_id": "way/850236688",
+          "name": "Kum & Go",
+          "brand": "Kum & Go",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.5940534,
+          "lon": -93.63447054000001
+        },
+        {
+          "osm_id": "way/966876892",
+          "name": "Kum & Go",
+          "brand": "Kum & Go",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.60062834,
+          "lon": -93.64721252
+        },
+        {
+          "osm_id": "way/971212299",
+          "name": "Kum & Go",
+          "brand": "Kum & Go",
+          "ref": "",
+          "city": "Des Moines",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.599985818181814,
+          "lon": -93.66000575454545
+        }
+      ],
+      "sample_category": "independent_exit"
+    },
+    {
+      "id": "692",
+      "name": "BP",
+      "address": "US-63",
+      "city": "Ottumwa",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/468221553",
+        "way/485460278",
+        "way/485796688"
+      ],
+      "candidate_names": [
+        "BP",
+        "BP",
+        "BP"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/468221553",
+          "name": "BP",
+          "brand": "BP",
+          "ref": "",
+          "city": "Ottumwa",
+          "city_source": "tag",
+          "boundary_level": "",
+          "street": "Richmond Avenue",
+          "lat": 41.0071457,
+          "lon": -92.43256334
+        },
+        {
+          "osm_id": "way/485460278",
+          "name": "BP",
+          "brand": "BP",
+          "ref": "",
+          "city": "Ottumwa",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.02016154,
+          "lon": -92.40267396
+        },
+        {
+          "osm_id": "way/485796688",
+          "name": "BP",
+          "brand": "BP",
+          "ref": "",
+          "city": "Ottumwa",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.02732388571428,
+          "lon": -92.4017443857143
+        }
+      ],
+      "sample_category": "independent_highway"
+    },
+    {
+      "id": "5030",
+      "name": "YESWAY #1030",
+      "address": "US-63 & E MARY ST",
+      "city": "Ottumwa",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/482166385",
+        "way/482784803"
+      ],
+      "candidate_names": [
+        "Yesway",
+        "Yesway"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/482166385",
+          "name": "Yesway",
+          "brand": "Cenex",
+          "ref": "",
+          "city": "Ottumwa",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.0084309,
+          "lon": -92.41960978
+        },
+        {
+          "osm_id": "way/482784803",
+          "name": "Yesway",
+          "brand": "Cenex",
+          "ref": "",
+          "city": "Ottumwa",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 40.994951379999996,
+          "lon": -92.40530082000001
+        }
+      ],
+      "sample_category": "independent_highway"
+    },
+    {
+      "id": "66664",
+      "name": "CASEYS #3294",
+      "address": "I-380/SR-27, EXIT 43 & SR-150",
+      "city": "Urbana",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/1781215475",
+        "way/707534593",
+        "way/707534594"
+      ],
+      "candidate_names": [
+        "Casey's General Store",
+        "Casey's General Store",
+        "Casey's General Store"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/1781215475",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Urbana",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.2468106,
+          "lon": -91.8896135
+        },
+        {
+          "osm_id": "way/707534593",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Urbana",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.22723712,
+          "lon": -91.86965718
+        },
+        {
+          "osm_id": "way/707534594",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Urbana",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.22714206,
+          "lon": -91.8700053
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "66756",
+      "name": "CASEYS #2550",
+      "address": "I-35, EXIT 33 & US-34",
+      "city": "Osceola",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "way/404804277",
+        "way/404804278",
+        "way/498093685",
+        "way/498128488"
+      ],
+      "candidate_names": [
+        "Casey's General Store",
+        "Casey's General Store",
+        "Casey's General Store",
+        "Casey's General Store"
+      ],
+      "candidates": [
+        {
+          "osm_id": "way/404804277",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Osceola",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.02719426,
+          "lon": -93.78993216
+        },
+        {
+          "osm_id": "way/404804278",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Osceola",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.02740562,
+          "lon": -93.78937859999999
+        },
+        {
+          "osm_id": "way/498093685",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Osceola",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.03577096,
+          "lon": -93.76601450000001
+        },
+        {
+          "osm_id": "way/498128488",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Osceola",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 41.030371939999995,
+          "lon": -93.76608548
+        }
+      ],
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "66931",
+      "name": "CASEYS #3896",
+      "address": "I-380, EXIT 35",
+      "city": "Center Point",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "ambiguous",
+      "source": null,
+      "candidate_osm_ids": [
+        "node/10788994430",
+        "way/1135573373",
+        "way/1135573374"
+      ],
+      "candidate_names": [
+        "Casey's General Store",
+        "Casey's General Store",
+        "Casey's General Store"
+      ],
+      "candidates": [
+        {
+          "osm_id": "node/10788994430",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Center Point",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.1830116,
+          "lon": -91.7741681
+        },
+        {
+          "osm_id": "way/1135573373",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Center Point",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.17275811818182,
+          "lon": -91.7769198
+        },
+        {
+          "osm_id": "way/1135573374",
+          "name": "Casey's General Store",
+          "brand": "Casey's General Store",
+          "ref": "",
+          "city": "Center Point",
+          "city_source": "boundary",
+          "boundary_level": "8",
+          "street": "",
+          "lat": 42.17339608571428,
+          "lon": -91.77801945714285
+        }
+      ],
+      "sample_category": "chain_exit"
+    }
+  ],
+  "unmatched_examples": [
+    {
+      "id": "50",
+      "name": "TA COUNCIL BLUFFS TRAVEL CENTER",
+      "address": "I-29 & I-80, EXIT 3",
+      "city": "Council Bluffs",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "5230",
+      "name": "ONE9 #496",
+      "address": "I-80, EXIT 265",
+      "city": "Atalissa",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "7398",
+      "name": "FLYING J TRAVEL PLAZA #913",
+      "address": "I-80, EXIT 142 & US-65",
+      "city": "Altoona",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "chain_exit"
+    },
+    {
+      "id": "4331",
+      "name": "KWIK STOP C STORES",
+      "address": "US-61/US-151",
+      "city": "Dubuque",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "chain_highway"
+    },
+    {
+      "id": "60242",
+      "name": "KWIK STAR #711",
+      "address": "US-18/US-52",
+      "city": "Monona",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "chain_highway"
+    },
+    {
+      "id": "60817",
+      "name": "KWIK STAR #712",
+      "address": "US-218 & SR-27",
+      "city": "Janesville",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "chain_highway"
+    },
+    {
+      "id": "184",
+      "name": "SAPP BROS TRAVEL CENTER",
+      "address": "I-29 & I-80, EXIT 1B",
+      "city": "Council Bluffs",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "independent_exit"
+    },
+    {
+      "id": "192",
+      "name": "Brew Stuart Truckstop",
+      "address": "I-80, EXIT 93",
+      "city": "Stuart",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "independent_exit"
+    },
+    {
+      "id": "3530",
+      "name": "SPARKYS ONE STOP #22",
+      "address": "I-35, EXIT 111B & US-30",
+      "city": "Jefferson",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "independent_exit"
+    },
+    {
+      "id": "1112",
+      "name": "BC AMPRIDE TRUCK PLAZA",
+      "address": "US-59/SR-141",
+      "city": "Denison",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "independent_highway"
+    },
+    {
+      "id": "3460",
+      "name": "CHROME TRUCK STOP",
+      "address": "US-18 & US-169",
+      "city": "Algona",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "independent_highway"
+    },
+    {
+      "id": "4335",
+      "name": "HIGHWAY 20  AUTO TRUCK PLAZA",
+      "address": "US-20",
+      "city": "Peosta",
+      "state": "IA",
+      "decision": "rejected",
+      "reason": "no_confident_match",
+      "source": null,
+      "sample_category": "independent_highway"
+    }
+  ]
+}

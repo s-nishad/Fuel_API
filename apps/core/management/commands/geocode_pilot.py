@@ -35,8 +35,9 @@ class Command(BaseCommand):
             raise CommandError(f"Expected 100 pilot stations, selected {len(selected)}.")
 
         queries = [build_query(station) for station, _category in selected]
+        job_id_path = settings.GEOCODE_PILOT_JSON.with_name("geocode_pilot_job_id.txt")
         try:
-            payloads, polls = _run_batch(queries, api_key)
+            payloads, polls = _run_batch(queries, api_key, job_id_path, self.stdout)
         except Exception as exc:
             raise CommandError(f"Geoapify batch failed: {_redact(str(exc))}") from exc
 
@@ -91,34 +92,48 @@ class Command(BaseCommand):
         self.stdout.write(f"Census catalog unchanged: {original_hash}")
 
 
-def _run_batch(queries: list[str], api_key: str) -> tuple[list, int]:
-    response = requests.post(
-        settings.GEOAPIFY_BATCH_URL,
-        params={"apiKey": api_key, "filter": "countrycode:us", "lang": "en"},
-        json=queries,
-        timeout=60,
-        headers={"User-Agent": "FuelRouteAPI/1.0"},
-    )
-    response.raise_for_status()
-    job = response.json()
-    job_url = job["url"]
+def _run_batch(queries: list[str], api_key: str, job_id_path, stdout) -> tuple[list, int]:
+    if job_id_path.exists():
+        job_id = job_id_path.read_text(encoding="utf-8").strip()
+        job_url = f"{settings.GEOAPIFY_BATCH_URL}?id={job_id}&apiKey={api_key}"
+        stdout.write(f"Resuming Geoapify job {job_id}")
+    else:
+        response = requests.post(
+            settings.GEOAPIFY_BATCH_URL,
+            params={"apiKey": api_key, "filter": "countrycode:us", "lang": "en"},
+            json=queries,
+            timeout=60,
+            headers={"User-Agent": "FuelRouteAPI/1.0"},
+        )
+        response.raise_for_status()
+        job = response.json()
+        job_id_path.write_text(job["id"], encoding="utf-8")
+        job_url = job["url"]
+        stdout.write(f"Submitted Geoapify job {job['id']}")
+
     polls = 0
-    time.sleep(8)
-    while polls < 12:
+    time.sleep(20)
+    while polls < 40:
         polls += 1
         result = requests.get(job_url, timeout=60, headers={"User-Agent": "FuelRouteAPI/1.0"})
         if result.status_code == 202:
-            time.sleep(10)
+            stdout.write(f"Geoapify still pending, check {polls}")
+            time.sleep(20)
             continue
         result.raise_for_status()
         body = result.json()
-        if isinstance(body, dict) and body.get("status") == "pending":
-            time.sleep(10)
+        status = body.get("status") if isinstance(body, dict) else None
+        if status in {"pending", "processing"}:
+            stdout.write(f"Geoapify still {status}, check {polls}")
+            time.sleep(20)
             continue
+        if status in {"failed", "error"}:
+            raise CommandError(f"Geoapify job {status}.")
         if not isinstance(body, list):
             raise CommandError("Geoapify finished without a result list.")
+        job_id_path.unlink(missing_ok=True)
         return body, polls
-    raise CommandError("Geoapify pilot job did not finish.")
+    raise CommandError("Geoapify pilot job did not finish. The job id was kept so the next run can resume it.")
 
 
 def _redact(text: str) -> str:

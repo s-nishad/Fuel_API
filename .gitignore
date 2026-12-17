@@ -47,4 +47,6 @@ htmlcov/
 # Project-specific
 logs/
 sent_emails/
+data/geocode_pilot_job_id.txt
+data/osm_source/
 Task_Data/
