@@ -239,6 +239,24 @@ def load_stations(path: Path | None = None) -> list[Station]:
     return [_station_from_dict(item) for item in payload]
 
 
+def load_planning_stations(path: Path | None = None) -> tuple[Station, ...]:
+    """Stations for fuel planning. This is the test catalog, not the Census file."""
+    source = Path(path or settings.TEST_STATIONS_JSON)
+    key = str(source.resolve())
+    cached = _CATALOG_CACHE.get(key)
+    if cached is not None:
+        return cached
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    rows = payload["stations"] if isinstance(payload, dict) else payload
+    stations = tuple(
+        _station_from_dict(row)
+        for row in rows
+        if row.get("lat") not in (None, "") and row.get("lon") not in (None, "")
+    )
+    _CATALOG_CACHE[key] = stations
+    return stations
+
+
 def get_stations(path: Path | None = None) -> tuple[Station, ...]:
     """Return the station catalog, loading the JSON file at most once per path."""
     source = Path(path or settings.STATIONS_JSON)

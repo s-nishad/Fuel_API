@@ -169,6 +169,24 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Fuel price list shipped with the assessment. Read-only source data.
 FUEL_PRICES_CSV = BASE_DIR / "Task_Data" / "fuel-prices-for-be-assessment.csv"
 STATIONS_JSON = BASE_DIR / "data" / "stations.json"
+# Census rows plus reviewed Iowa OpenStreetMap matches. Planning reads this
+# file. data/stations.json stays the Census catalog.
+TEST_STATIONS_JSON = BASE_DIR / "data" / "stations_test.json"
+FUEL_TANK_GALLONS = config("FUEL_TANK_GALLONS", default=50, cast=int)
+FUEL_MILES_PER_GALLON = config("FUEL_MILES_PER_GALLON", default=10, cast=int)
+FUEL_CORRIDOR_MILES = config("FUEL_CORRIDOR_MILES", default=10, cast=int)
+
+NOMINATIM_BASE_URL = config(
+    "NOMINATIM_BASE_URL",
+    default="https://nominatim.openstreetmap.org",
+)
+NOMINATIM_USER_AGENT = config("NOMINATIM_USER_AGENT", default="FuelRouteAPI/1.0")
+NOMINATIM_TIMEOUT = config("NOMINATIM_TIMEOUT", default=10, cast=int)
+OSRM_BASE_URL = config(
+    "OSRM_BASE_URL",
+    default="https://router.project-osrm.org",
+)
+OSRM_TIMEOUT = config("OSRM_TIMEOUT", default=15, cast=int)
 
 # One-time US Census batch geocoder. Not used on the request path.
 CENSUS_GEOCODER_URL = config(

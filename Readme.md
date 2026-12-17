@@ -1,6 +1,8 @@
 # Fuel Route API
 
-Django starter for the fuel-route assessment. The route endpoint is not built yet.
+`POST /api/v1/route/` returns a driving route between two US locations and the additional fuel stops for that route.
+
+A station is used when its nearest point on the route is within 10 miles. Range is measured along the route. That corridor does not add the detour off the highway, into the station, and back. Planning reads `data/stations_test.json`. The Census file `data/stations.json` is left unchanged.
 
 Layout: `config/` (settings, urls) and `apps/core/` (models, views, serializers, utils).
 
