@@ -101,6 +101,10 @@ class RefuelTests(SimpleTestCase):
         self.assertEqual(plan["purchases"][0].gallons, Decimal("5"))
         self.assertEqual(plan["purchases"][0].cost, Decimal("40.00"))
         self.assertEqual([item.station.id for item in plan["purchases"]], ["first", "nearer", "cheapest"])
+        self.assertEqual(
+            [item.route_mile for item in plan["purchases"]],
+            sorted(item.route_mile for item in plan["purchases"]),
+        )
         self.assertEqual(plan["cost"], Decimal("285.00"))
 
     def test_equal_prices_choose_the_station_farther_along_the_route(self):

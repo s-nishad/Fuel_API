@@ -89,11 +89,15 @@ REST_FRAMEWORK = {
         "rest_framework.permissions.AllowAny",
     ],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "EXCEPTION_HANDLER": "apps.core.exceptions.api_exception_handler",
 }
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Fuel Route API",
-    "DESCRIPTION": "Route between two US locations with cost-effective fuel stops.",
+    "DESCRIPTION": (
+        "Driving route between two US locations, plus the additional fuel stops "
+        "for that route. The truck starts with a full 50-gallon tank."
+    ),
     "VERSION": "1.0.0",
 }
 

@@ -231,8 +231,9 @@ class RouteApiTests(SimpleTestCase):
         response = self.client.post("/api/v1/route/", {"start": "   "}, format="json")
 
         self.assertEqual(response.status_code, 400)
-        self.assertIn("start", response.data)
-        self.assertIn("finish", response.data)
+        self.assertEqual(response.data["detail"], "The request is invalid.")
+        self.assertIn("start", response.data["fields"])
+        self.assertIn("finish", response.data["fields"])
 
     def _patch(self, fake_get):
         from unittest.mock import patch

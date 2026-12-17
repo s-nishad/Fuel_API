@@ -248,13 +248,17 @@ def load_planning_stations(path: Path | None = None) -> tuple[Station, ...]:
         return cached
     payload = json.loads(source.read_text(encoding="utf-8"))
     rows = payload["stations"] if isinstance(payload, dict) else payload
-    stations = tuple(
-        _station_from_dict(row)
-        for row in rows
-        if row.get("lat") not in (None, "") and row.get("lon") not in (None, "")
-    )
-    _CATALOG_CACHE[key] = stations
-    return stations
+    stations = []
+    seen = set()
+    for row in rows:
+        station = _planning_station(row)
+        if station is None or station.id in seen:
+            continue
+        seen.add(station.id)
+        stations.append(station)
+    cached = tuple(stations)
+    _CATALOG_CACHE[key] = cached
+    return cached
 
 
 def get_stations(path: Path | None = None) -> tuple[Station, ...]:
@@ -292,6 +296,36 @@ def _valid_coordinate(lat_text: str, lon_text: str) -> bool:
     except InvalidOperation:
         return False
     return Decimal("-90") <= lat <= Decimal("90") and Decimal("-180") <= lon <= Decimal("180")
+
+
+def _planning_station(item: dict) -> Station | None:
+    """Skip a planning row with a bad price, bad coordinates, or no id.
+
+    The first valid row for an id is kept. A later row with the same id is ignored.
+    """
+    if not isinstance(item, dict):
+        return None
+    station_id = str(item.get("id") or "").strip()
+    if not station_id:
+        return None
+    price = _parse_price("" if item.get("price") is None else str(item.get("price")))
+    lat_text = item.get("lat")
+    lon_text = item.get("lon")
+    if price is None or lat_text in (None, "") or lon_text in (None, ""):
+        return None
+    if not _valid_coordinate(str(lat_text), str(lon_text)):
+        return None
+    return Station(
+        id=station_id,
+        name=str(item.get("name") or ""),
+        address=str(item.get("address") or ""),
+        city=str(item.get("city") or ""),
+        state=str(item.get("state") or ""),
+        rack_id=str(item.get("rack_id") or ""),
+        price=price,
+        lat=Decimal(str(lat_text)),
+        lon=Decimal(str(lon_text)),
+    )
 
 
 def _station_from_dict(item: dict) -> Station:

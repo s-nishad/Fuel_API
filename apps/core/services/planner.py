@@ -46,13 +46,14 @@ def attach_fuel_plan(payload: dict, stations: tuple[Station, ...]) -> dict:
     coordinates = payload["route"]["geometry"]["coordinates"]
     matched = match_corridor(coordinates, stations, distance)
     plan = plan_refuel(distance, matched)
+    purchases = sorted(plan["purchases"], key=lambda item: item.route_mile)
     payload["fuel_consumed_gallons"] = _gallons(plan["consumed"])
     payload["fuel_purchased_gallons"] = _gallons(plan["purchased"])
     payload["fuel_purchase_cost"] = _money(plan["cost"])
-    payload["stops"] = [_stop_dict(purchase) for purchase in plan["purchases"]]
+    payload["stops"] = [_stop_dict(purchase) for purchase in purchases]
     payload["map"] = {
         "type": "FeatureCollection",
-        "features": [payload["route"], *(_stop_feature(purchase) for purchase in plan["purchases"])],
+        "features": [payload["route"], *(_stop_feature(purchase) for purchase in purchases)],
     }
     return payload
 
@@ -249,7 +250,7 @@ def _stop_dict(purchase: Purchase) -> dict:
         "state": station.state,
         "lat": format(station.lat, "f"),
         "lon": format(station.lon, "f"),
-        "price_per_gallon": format(station.price, "f"),
+        "price_per_gallon": _unit_price(station.price),
         "gallons_purchased": _gallons(purchase.gallons),
         "cost": _money(purchase.cost),
         "route_mile": format(purchase.route_mile.quantize(Decimal("0.001"), rounding=ROUND_HALF_UP), "f"),
@@ -273,4 +274,14 @@ def _gallons(value: Decimal) -> str:
 
 
 def _money(value: Decimal) -> str:
+    """Dollar amount rounded half-up to the cent, always with two decimal places."""
     return format(value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), "f")
+
+
+def _unit_price(value: Decimal) -> str:
+    """Catalog price with at least two decimal places. Extra digits stay exact."""
+    text = format(value, "f")
+    whole, _, fraction = text.partition(".")
+    if len(fraction) < 2:
+        fraction = fraction.ljust(2, "0")
+    return f"{whole}.{fraction}"
